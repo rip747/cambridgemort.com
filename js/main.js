@@ -44,28 +44,67 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  // Prevent double-submission on FormSubmit forms (blocks rapid double-clicks
-  // and repeat Enter-key submits, and disables the button with feedback).
-  var fsForms = document.querySelectorAll('form[action*="formsubmit.co"]');
-  for (var f = 0; f < fsForms.length; f++) {
+  // AJAX form submission via Web3Forms — no page reload, with double-submit
+  // protection and inline success/error feedback.
+  function setStatus(el, type, message) {
+    if (!el) return;
+    el.className = "form-status";
+    el.textContent = "";
+    if (type) {
+      el.classList.add("form-status--" + type);
+      el.textContent = message;
+    }
+  }
+
+  var ajaxForms = document.querySelectorAll("form[data-ajax]");
+  for (var f = 0; f < ajaxForms.length; f++) {
     (function (form) {
       var submitting = false;
       form.addEventListener("submit", function (e) {
-        if (submitting) {
-          e.preventDefault();
-          return false;
-        }
+        e.preventDefault();
+        if (submitting) return false;
         submitting = true;
+
         var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+        var status = form.querySelector(".form-status");
+        var originalLabel = btn ? btn.textContent : "";
+
         if (btn) {
           btn.setAttribute("aria-busy", "true");
-          if (!btn.dataset.originalLabel) {
-            btn.dataset.originalLabel = btn.textContent;
-          }
           btn.textContent = "Submitting…";
           btn.disabled = true;
         }
+        setStatus(status, "");
+
+        fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.success) {
+              setStatus(status, "success",
+                form.getAttribute("data-success") ||
+                "Thank you! Your submission has been received.");
+              form.reset();
+            } else {
+              throw new Error((data && data.message) || "Submission failed.");
+            }
+          })
+          .catch(function () {
+            setStatus(status, "error",
+              "Something went wrong and your message wasn't sent. Please try again, or call (561) 756-5428.");
+          })
+          .then(function () {
+            submitting = false;
+            if (btn) {
+              btn.textContent = originalLabel;
+              btn.disabled = false;
+              btn.removeAttribute("aria-busy");
+            }
+          });
       });
-    })(fsForms[f]);
+    })(ajaxForms[f]);
   }
 })();

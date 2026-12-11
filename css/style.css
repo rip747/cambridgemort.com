@@ -605,6 +605,18 @@ hr {
 }
 .form-actions { margin-top: 1.5rem; }
 
+.form-status {
+  display: none;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+.form-status--success { display: block; background: var(--teal-50); color: var(--teal-700); border-color: var(--teal-300); }
+.form-status--error { display: block; background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
 /* ---------- Calculator ---------- */
 .calc-grid {
   display: grid;

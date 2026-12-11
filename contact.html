@@ -71,12 +71,12 @@
         <!-- Contact form -->
         <div class="form-card reveal">
             <h2 class="mt-0" style="font-size:1.2rem;">Send a message</h2>
-            <form action="https://formsubmit.co/tony@cambridgemort.com" method="POST">
-                <input type="hidden" name="_subject" value="New inquiry — cambridgemort.com">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://www.cambridgemort.com/thanks.html">
-                <input type="text" name="_honey" style="display:none;" tabindex="-1" autocomplete="off">
+            <form data-ajax action="https://api.web3forms.com/submit" method="POST" data-success="Thank you! Your message has been sent. We'll be in touch shortly.">
+                <input type="hidden" name="access_key" value="59c10513-6366-4578-adb5-1a089b68cb6a">
+                <input type="hidden" name="subject" value="New inquiry — cambridgemort.com">
+                <input type="hidden" name="from_name" value="cambridgemort.com">
+                <input type="hidden" name="redirect" value="https://www.cambridgemort.com/thanks.html">
+                <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
                 <div class="field">
                     <label for="c-name">Full name <span class="req">*</span></label>
@@ -94,6 +94,7 @@
                     <label for="c-message">Message <span class="req">*</span></label>
                     <textarea id="c-message" name="Message" required placeholder="How can we help?"></textarea>
                 </div>
+                <div class="form-status" role="status" aria-live="polite"></div>
                 <button type="submit" class="btn btn--primary btn--block">Send Message</button>
             </form>
         </div>

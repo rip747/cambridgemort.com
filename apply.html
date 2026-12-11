@@ -46,14 +46,14 @@
 
 <section class="section">
     <div class="container" style="max-width:860px;">
-        <form class="form-card" action="https://formsubmit.co/tony@cambridgemort.com" method="POST">
+        <form class="form-card" data-ajax action="https://api.web3forms.com/submit" method="POST" data-success="Thank you! Your application has been received. Anthony Petruzzi will review it and follow up with you personally, usually within one business day.">
 
-            <!-- FormSubmit configuration -->
-            <input type="hidden" name="_subject" value="New Commercial Mortgage Application — cambridgemort.com">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://www.cambridgemort.com/thanks.html">
-            <input type="text" name="_honey" style="display:none;" tabindex="-1" autocomplete="off">
+            <!-- Web3Forms configuration -->
+            <input type="hidden" name="access_key" value="2b99866a-1b6c-48f9-9bc1-68296ea2d15f">
+            <input type="hidden" name="subject" value="New Commercial Mortgage Application — cambridgemort.com">
+            <input type="hidden" name="from_name" value="cambridgemort.com">
+            <input type="hidden" name="redirect" value="https://www.cambridgemort.com/thanks.html">
+            <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
             <!-- 1. Loan request -->
             <div class="form-section">
@@ -205,6 +205,7 @@
             </div>
 
             <div class="form-actions">
+                <div class="form-status" role="status" aria-live="polite"></div>
                 <button type="submit" class="btn btn--primary btn--block">Submit Application</button>
                 <p class="form-note">By submitting, you agree to be contacted by Cambridge Mortgage, Inc. regarding your request. Your information is kept confidential and is never sold or shared.</p>
             </div>
