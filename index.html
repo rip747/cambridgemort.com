@@ -3,26 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cambridge Mortgage, Inc. - Commercial Loans, Hard Equity Loans and Small Business Loans</title>
-    <meta name="description" content="Cambridge Mortgage, Inc. is located in South Florida and specializes in Commercial, Hard Equity and Small Busines Loans">
-    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <title>Cambridge Mortgage, Inc. — Commercial Mortgage Brokerage | South Florida</title>
+    <meta name="description" content="Cambridge Mortgage, Inc. is a family-owned, licensed commercial mortgage brokerage in South Florida. Commercial loans from $1M to $500M, hard equity loans, and SBA financing — nationwide and overseas since 1991.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="container">
-<header>
-    <h1>Cambridge Mortgage, Inc.</h1>
-    <p><a href="index.html">About Cambridge Mortgage, Inc.</a> - <a href="bio.html">Anthony Petruzzi Biography</a> - <a href="closed.html">Recent Loans</a></p>
+<body>
+
+<header class="site-header">
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <span class="brand__mark">CM</span>
+            <span class="brand__name">Cambridge Mortgage<span class="brand__tag">Commercial Mortgage Brokerage</span></span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="is-active">Home</a></li>
+            <li><a href="bio.html">About Tony</a></li>
+            <li><a href="closed.html">Track Record</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="apply.html">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
 </header>
-<main>
-    <p><b>Cambridge Mortgage, Inc.</b> is a family owned and operated licensed mortgage brokerage business located in South Florida. Our principal broker has been in the finance industry since 1973 and our company has been in operations since 1991.</p>
-    <p>We give each loan the utmost attention and service to make sure that our clients are pleased with us every step of the way. We are looking to build life-long relationships with our clients as a great portion of our business comes from our past client referrals.</p>
-    <p><b>Commercial Loans</b> - Industrial Buildings, Marinas, Large Apartment Complexes, Vacant Land, Warehouses, Office Buildings, Adult-Care Centers, Mobile Home Parks, Anchor and Non-Anchor Retail Centers. Competitive pricing and fast closings. We are able to provide financing throughout the United States and Overseas as well.</p>
-    <p><b>Hard Equity / Private Investor Loans</b> - Some loans do not meet a Bank's lending requirements. We have an extensive list of private investors who are willing to lend money on these types of loans for <b>Foreclosure Bailouts</b>, <b>Land Loans</b>, <b>Environmental Issues</b>, etc. Typical financing is 65% of the appraised value of the property.</p>
-    <p><b>Small Business Administration Loans (SBA)</b> - If you are looking to purchase a business, we will help you obtain financing through the Small Business Administration (SBA).</p>
-    <p align="center"><b><a href="bio.html">Anthony Petruzzi</a></b><br><a href="bio.html"><img src="images/tony.jpg" border="0"></a><br>Cambridge Mortgage, Inc.<br>Phone: <a href="tel:561-756-5428">561-756-5428</a> - Fax: 561-241-1116</p>
-</main>
-<footer>
-    <p><a href="index.html">About Cambridge Mortgage, Inc.</a> - <a href="bio.html">Anthony Petruzzi Biography</a> - <a href="closed.html">Recent Loans</a></p>
-    <p>Copyright <script>document.write(new Date().getFullYear())</script>. Cambridge Mortgage, Inc.<br>Licensed Mortgage Brokerage Business.</p>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+    <div class="container hero__inner">
+        <div>
+            <span class="eyebrow">Commercial Mortgage Brokerage · Since 1991</span>
+            <h1>Commercial financing, structured to close.</h1>
+            <p class="lead">Cambridge Mortgage, Inc. is a family-owned, licensed commercial mortgage brokerage in South Florida — arranging Commercial, Hard Equity, and SBA loans from $1&nbsp;million to $500&nbsp;million, nationwide and overseas.</p>
+            <div class="hero__cta">
+                <a class="btn btn--primary" href="apply.html">Start an Application</a>
+                <a class="btn btn--ghost" href="calculator.html">Run the Numbers</a>
+            </div>
+            <div class="hero__note">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Licensed since 1991</span>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Loans from $1M to $500M</span>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nationwide &amp; overseas</span>
+            </div>
+        </div>
+        <div class="hero__panel">
+            <h3>At a glance</h3>
+            <div class="hero-stat">
+                <span class="hero-stat__value">1973</span>
+                <span class="hero-stat__label">Principal broker began in finance</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat__value">$1M<small>–</small>$500M</span>
+                <span class="hero-stat__label">Commercial loan range</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat__value">$1B<small>+</small></span>
+                <span class="hero-stat__label">Largest single transaction closed</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat__value">1991</span>
+                <span class="hero-stat__label">Licensed brokerage in Florida</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== STATS BAND ===================== -->
+<div class="stats-band">
+    <div class="container">
+        <div class="stats-band__grid">
+            <div class="stat">
+                <div class="stat__value">50+</div>
+                <div class="stat__label">Years of industry experience</div>
+            </div>
+            <div class="stat">
+                <div class="stat__value">$1M–$500M</div>
+                <div class="stat__label">Commercial loan specialization</div>
+            </div>
+            <div class="stat">
+                <div class="stat__value">Nationwide</div>
+                <div class="stat__label">Financing across the U.S. &amp; overseas</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-head section-head--center reveal">
+            <span class="eyebrow">What we finance</span>
+            <h2>Lending programs built around your deal</h2>
+            <p class="lead">From stabilized commercial real estate to complex, non-conforming transactions, we match each deal to the right capital source.</p>
+        </div>
+        <div class="grid grid--3">
+            <article class="card reveal">
+                <div class="card__icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                </div>
+                <h3>Commercial Loans</h3>
+                <p>Industrial buildings, marinas, large apartment complexes, vacant land, warehouses, office buildings, adult-care centers, mobile home parks, and anchor &amp; non-anchor retail centers.</p>
+                <p style="margin-top:0.75rem;"><strong>Competitive pricing and fast closings</strong> — throughout the United States and overseas.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card__icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3>Hard Equity / Private Investor Loans</h3>
+                <p>Some loans don't meet a bank's lending requirements. We maintain an extensive list of private investors who will fund:</p>
+                <ul>
+                    <li>Foreclosure bailouts</li>
+                    <li>Land loans</li>
+                    <li>Environmental issues</li>
+                </ul>
+                <p>Typical financing is <strong>65% of the appraised value</strong> of the property.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card__icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                </div>
+                <h3>SBA Loans</h3>
+                <p>Looking to purchase a business? We help you obtain financing through the Small Business Administration (SBA), guiding you through the process from application to closing.</p>
+                <p style="margin-top:0.75rem;">Backed by decades of experience closing SBA transactions for acquisitions across South Florida.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== WHY CAMBRIDGE ===================== -->
+<section class="section section--alt">
+    <div class="container split split--bio">
+        <div class="reveal">
+            <div class="portrait">
+                <img src="images/tony.jpg" alt="Anthony Petruzzi, Principal Broker, Cambridge Mortgage, Inc.">
+            </div>
+        </div>
+        <div class="reveal">
+            <span class="eyebrow">Why Cambridge</span>
+            <h2>A principal who's closed deals for five decades</h2>
+            <p class="lead">Anthony J. Petruzzi, Jr. has been in finance since 1973 — and personally oversees every loan we place.</p>
+            <ul class="feature-list">
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <div><strong>Relationship-driven service</strong><p>Each loan receives the utmost attention — most of our business comes from client referrals.</p></div>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <div><strong>50+ years of experience</strong><p>A former Fortune 50 commercial lending manager with a deep network of capital sources.</p></div>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <div><strong>Fast closings</strong><p>Competitive pricing and efficient execution on deals of every size.</p></div>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <div><strong>Broad lending capability</strong><p>Commercial, hard equity, SBA, and securities-backed scenarios — nationwide and overseas.</p></div>
+                </li>
+            </ul>
+            <div class="mt-2">
+                <a class="btn btn--outline" href="bio.html">Read Tony's Full Bio</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TRACK RECORD TEASER ===================== -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Track record</span>
+            <h2>While others talk, we close.</h2>
+            <p class="lead" style="color:var(--slate-400);">A sample of recent transactions — from $375,000 SBA loans to $358 million casinos.</p>
+        </div>
+        <div class="grid grid--3 reveal">
+            <div class="deal" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.12);">
+                <div class="deal__amount">$358.0M</div>
+                <div class="deal__type" style="color:#fff;">Casino</div>
+                <div class="deal__loc" style="color:var(--slate-400);">Biloxi, Mississippi</div>
+            </div>
+            <div class="deal" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.12);">
+                <div class="deal__amount">$42.8M</div>
+                <div class="deal__type" style="color:#fff;">Casino-Hotel</div>
+                <div class="deal__loc" style="color:var(--slate-400);">Las Vegas</div>
+            </div>
+            <div class="deal" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.12);">
+                <div class="deal__amount">$10.2M</div>
+                <div class="deal__type" style="color:#fff;">Marina</div>
+                <div class="deal__loc" style="color:var(--slate-400);">Palm Beach, Florida</div>
+            </div>
+        </div>
+        <div class="mt-2 reveal">
+            <a class="btn btn--light" href="closed.html">See the Full Track Record</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div>
+                <h2>Ready to finance your next deal?</h2>
+                <p>Submit an application or call Anthony directly to discuss your scenario.</p>
+            </div>
+            <div class="btn-group">
+                <a class="btn btn--primary" href="apply.html">Start an Application</a>
+                <a class="btn btn--ghost" href="calculator.html">Mortgage Calculator</a>
+                <a class="btn btn--light" href="tel:5617565428">Call (561) 756-5428</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html">
+                    <span class="brand__mark">CM</span>
+                    <span class="brand__name">Cambridge Mortgage<span class="brand__tag">Commercial Mortgage Brokerage</span></span>
+                </a>
+                <p>Family-owned and operated licensed mortgage brokerage serving South Florida and clients nationwide and overseas since 1991.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="bio.html">About Tony Petruzzi</a></li>
+                    <li><a href="closed.html">Track Record</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="calculator.html">Mortgage Calculator</a></li>
+                    <li><a href="apply.html">Loan Application</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:5617565428">(561) 756-5428</a></li>
+                    <li>Fax: (561) 241-1116</li>
+                    <li><a href="mailto:tony@cambridgemort.com">tony@cambridgemort.com</a></li>
+                    <li>Boca Raton, Florida</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; <span data-year></span> Cambridge Mortgage, Inc. All rights reserved.</span>
+            <span>Licensed Mortgage Brokerage Business.</span>
+        </div>
+    </div>
 </footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

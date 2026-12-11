@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Mortgage Calculator | Cambridge Mortgage, Inc.</title>
+    <meta name="description" content="Estimate monthly payments, total interest, amortization schedule, and debt-service coverage (DSCR) for your commercial mortgage with Cambridge Mortgage's calculator.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <span class="brand__mark">CM</span>
+            <span class="brand__name">Cambridge Mortgage<span class="brand__tag">Commercial Mortgage Brokerage</span></span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bio.html">About Tony</a></li>
+            <li><a href="closed.html">Track Record</a></li>
+            <li><a href="calculator.html" class="is-active">Calculator</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="apply.html">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ===================== PAGE HEADER ===================== -->
+<section class="hero">
+    <div class="container">
+        <div style="padding-block: clamp(2.5rem, 6vw, 4.5rem);">
+            <span class="eyebrow">Planning tools</span>
+            <h1 style="margin-bottom:0.5rem;">Commercial mortgage calculator</h1>
+            <p class="lead" style="margin-bottom:0;max-width:38rem;">Estimate monthly principal &amp; interest, total financing cost, an amortization schedule, and your debt-service coverage ratio (DSCR).</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="calc-grid">
+            <!-- Inputs -->
+            <div class="calc-card reveal">
+                <h2>Loan details</h2>
+                <div class="field">
+                    <label for="calc-loan-amount">Loan amount ($)</label>
+                    <input type="number" id="calc-loan-amount" inputmode="decimal" min="0" step="10000" value="1000000" placeholder="e.g. 2500000">
+                </div>
+                <div class="field">
+                    <label for="calc-rate">Annual interest rate (%)</label>
+                    <input type="number" id="calc-rate" inputmode="decimal" min="0" step="0.01" value="7.00" placeholder="e.g. 7.25">
+                </div>
+                <div class="field">
+                    <label for="calc-term">Amortization term (years)</label>
+                    <input type="number" id="calc-term" inputmode="numeric" min="1" max="40" step="1" value="25" placeholder="e.g. 25">
+                </div>
+                <div class="field">
+                    <label for="calc-noi">Net operating income — NOI ($/year) <span style="font-weight:400;color:var(--ink-faint);">optional</span></label>
+                    <input type="number" id="calc-noi" inputmode="decimal" min="0" step="1000" placeholder="e.g. 240000">
+                    <span class="hint">Used only to calculate your DSCR. For a refinance, use the property's annual NOI.</span>
+                </div>
+                <p class="form-note mb-0">Figures are estimates for planning purposes only and are not a commitment to lend. Rates and terms vary by transaction.</p>
+            </div>
+
+            <!-- Results -->
+            <div class="calc-card reveal">
+                <h2>Estimated payment</h2>
+                <div class="calc-result">
+                    <div class="label">Monthly principal &amp; interest</div>
+                    <div class="value"><span id="calc-payment">$0.00</span> <small>/ mo</small></div>
+                </div>
+                <div class="calc-stats">
+                    <div class="calc-stat"><span class="k">Total interest paid</span><span class="v" id="calc-interest">$0</span></div>
+                    <div class="calc-stat"><span class="k">Total of all payments</span><span class="v" id="calc-total">$0</span></div>
+                </div>
+
+                <div class="donut-wrap">
+                    <div class="donut">
+                        <svg width="150" height="150" viewBox="0 0 140 140" aria-hidden="true">
+                            <g transform="rotate(-90 70 70)">
+                                <circle cx="70" cy="70" r="56" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+                                <circle id="arc-principal" cx="70" cy="70" r="56" fill="none" stroke="#14b8a6" stroke-width="14" stroke-linecap="round"/>
+                                <circle id="arc-interest" cx="70" cy="70" r="56" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="donut__legend">
+                        <div><span class="dot" style="background:#14b8a6;"></span><span id="calc-principal-pct">0% Principal</span></div>
+                        <div><span class="dot" style="background:#334155;"></span><span id="calc-interest-pct">0% Interest</span></div>
+                    </div>
+                </div>
+
+                <div class="dscr">
+                    <div class="calc-stat" style="padding-top:0;border-bottom:0;">
+                        <span class="k">Debt-service coverage (DSCR)</span>
+                        <span class="v" id="dscr-value">—</span>
+                    </div>
+                    <div class="mt-1"><span class="dscr__badge dscr__badge--good" id="dscr-badge">Enter NOI to check debt-service coverage</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="calc-card mt-3 reveal">
+            <h2>Amortization schedule</h2>
+            <p style="color:var(--ink-soft);font-size:0.95rem;" class="mb-1">Monthly principal and interest breakdown over the amortization term.</p>
+            <p id="schedule-empty" style="color:var(--ink-faint);">Enter a loan amount and term to see the schedule.</p>
+            <div class="schedule-wrap" id="schedule-wrap" style="display:none;">
+                <table class="schedule">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Payment</th>
+                            <th>Principal</th>
+                            <th>Interest</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-body"></tbody>
+                </table>
+            </div>
+            <p id="schedule-note" class="form-note" style="display:none;">Showing the first 360 months. Contact Cambridge Mortgage for a complete schedule on longer terms.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section" style="padding-top:0;">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div>
+                <h2>Ready to see real terms?</h2>
+                <p>Rates are only part of the picture. Submit your deal and we'll structure competitive terms for you.</p>
+            </div>
+            <div class="btn-group">
+                <a class="btn btn--primary" href="apply.html">Start an Application</a>
+                <a class="btn btn--light" href="tel:5617565428">Call (561) 756-5428</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html">
+                    <span class="brand__mark">CM</span>
+                    <span class="brand__name">Cambridge Mortgage<span class="brand__tag">Commercial Mortgage Brokerage</span></span>
+                </a>
+                <p>Family-owned and operated licensed mortgage brokerage serving South Florida and clients nationwide and overseas since 1991.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="bio.html">About Tony Petruzzi</a></li>
+                    <li><a href="closed.html">Track Record</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="calculator.html">Mortgage Calculator</a></li>
+                    <li><a href="apply.html">Loan Application</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:5617565428">(561) 756-5428</a></li>
+                    <li>Fax: (561) 241-1116</li>
+                    <li><a href="mailto:tony@cambridgemort.com">tony@cambridgemort.com</a></li>
+                    <li>Boca Raton, Florida</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; <span data-year></span> Cambridge Mortgage, Inc. All rights reserved.</span>
+            <span>Licensed Mortgage Brokerage Business.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/calculator.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
